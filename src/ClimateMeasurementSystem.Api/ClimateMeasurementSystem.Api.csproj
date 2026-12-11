@@ -1,0 +1,18 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project Sdk="Microsoft.NET.Sdk.Web">
+  <PropertyGroup>
+    <TargetFramework>net11.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Microsoft.AspNetCore.OpenApi" Version="*" />
+    <PackageReference Include="Scalar.AspNetCore" Version="*" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="../Shared/Shared.csproj" />
+    <ProjectReference Include="../Modules/OutsideTemperatureModule/OutsideTemperatureModule.csproj" />
+    <ProjectReference Include="../Modules/InsideTemperatureModule/InsideTemperatureModule.csproj" />
+    <ProjectReference Include="../Modules/InsideHumidityModule/InsideHumidityModule.csproj" />
+  </ItemGroup>
+</Project>
