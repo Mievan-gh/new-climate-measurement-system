@@ -1,10 +1,11 @@
+using InsideHumidityModule;
 using Microsoft.AspNetCore.Builder;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Routing;
 
 using Shared.Models;
 
-namespace Modules.InsideHumidityModule;
+namespace InsideHumidityModule;
 
 public static class Endpoints
 {
@@ -13,8 +14,8 @@ public static class Endpoints
         var group = endpoints.MapGroup("/api/measurements/inside/humidity")
             .WithTags("InsideHumidity");
 
-        group.MapPost("/", async([FromBody] MeasurementRequest request, IInsideHumidityService service) =>{
-            var result = await service.AddMeasurementAsync(request);
+        group.MapPost("/", async(MeasurementRequest request, IInsideHumidityService service) =>{
+            var result = await service.GetInsideHumidityAsync(request);
             return result.StatusCode switch
             {
                 MeasurementStatusCode.Created => Results.Created(string.Empty, result.Data),
