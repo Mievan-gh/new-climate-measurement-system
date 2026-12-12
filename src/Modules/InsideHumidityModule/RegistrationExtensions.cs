@@ -1,7 +1,7 @@
-using InsideHumidityModule;
+using Modules.InsideHumidityModule;
 using Microsoft.Extensions.DependencyInjection;
 
-namespace InsideHumidityModule;
+namespace Modules.InsideHumidityModule;
 
 public static class RegistrationExtensions
 {

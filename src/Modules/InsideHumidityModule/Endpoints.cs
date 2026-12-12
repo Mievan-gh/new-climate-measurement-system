@@ -1,11 +1,10 @@
-using InsideHumidityModule;
 using Microsoft.AspNetCore.Builder;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Routing;
-
+using Modules.InsideHumidityModule;
 using Shared.Models;
 
-namespace InsideHumidityModule;
+namespace Modules.InsideHumidityModule;
 
 public static class Endpoints
 {

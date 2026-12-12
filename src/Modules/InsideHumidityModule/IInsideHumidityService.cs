@@ -1,6 +1,6 @@
 ﻿using Shared.Models;
 
-namespace InsideHumidityModule;
+namespace Modules.InsideHumidityModule;
 
 public interface IInsideHumidityService
 {

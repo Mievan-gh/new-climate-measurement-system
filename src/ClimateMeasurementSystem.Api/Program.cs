@@ -3,6 +3,7 @@ using Modules.OutsideTemperatureModule;
 using Modules.InsideTemperatureModule;
 using Modules.InsideHumidityModule;
 
+
 var builder = WebApplication.CreateBuilder(args);
 
 builder.Services.AddOpenApi();
