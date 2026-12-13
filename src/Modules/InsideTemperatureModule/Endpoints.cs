@@ -11,7 +11,9 @@ public static class Endpoints
         var group = endpoints.MapGroup("/api/inside-temperature")
             .WithTags("InsideTemperature");
 
-        group.MapGet("/", () => new { Module = "InsideTemperatureModule" });
+        group.MapPost("/inside/measurements", () => { return Results.Created(); });
+        group.MapGet("/inside/latest", () => { return Results.Ok(); });
+        group.MapGet("/inside/measurements", () => { return Results.Ok(); });
 
         return endpoints;
     }
