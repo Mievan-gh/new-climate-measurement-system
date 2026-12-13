@@ -1,10 +1,24 @@
-﻿using Microsoft.AspNetCore.Mvc.ModelBinding;
-using Shared.Models;
+﻿using Shared.Models;
 
-namespace InsideTemperatureModule
+namespace InsideTemperatureModule;
+
+internal class InsideTemperatureService
 {
-    internal class InsideTemperatureService
+    private readonly List<Measurement> _measurements = [];
+
+    public void SaveMeasurement(MeasurementRequest request)
     {
-        private readonly List<Measurement> _measurements = [];
+        var measurement = new Measurement(
+            request.DeviceId.Trim(),
+            request.Type?.Trim(),
+            request.Location?.Trim(),
+            request.Value,
+            request.Unit.Trim(),
+            request.Timestamp
+        );
+
+        _measurements.Add(measurement);
     }
 }
+
+
