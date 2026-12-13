@@ -1,3 +1,4 @@
+using InsideTemperatureModule;
 using Microsoft.Extensions.DependencyInjection;
 
 namespace Modules.InsideTemperatureModule;
