@@ -28,6 +28,13 @@ public static class Endpoints
             return Results.Ok(latestMeasurement);
         });
 
+        group.MapGet("/inside/measurements", (InsideTemperatureService service) =>
+        {
+            var latest48HoursMeasurements = service.GetLatest48HoursMeasurements();
+            
+            return Results.Ok(latest48HoursMeasurements);
+        });
+
         return endpoints;
     }
 }

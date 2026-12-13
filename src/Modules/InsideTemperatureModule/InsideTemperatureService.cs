@@ -26,4 +26,19 @@ internal class InsideTemperatureService
 
         return measurement;
     }
+
+    public IReadOnlyList<Measurement> GetLatest48HoursMeasurements()
+    {
+        var now = DateTime.UtcNow;
+        var from = now.AddHours(-48);
+
+        var measurements = _measurements
+            .Where(m => m.Timestamp >= from && m.Timestamp <= now)
+            .GroupBy(m => (now - m.Timestamp).Ticks / TimeSpan.TicksPerHour)
+            .Select(group => group.MaxBy(m => m.Timestamp)!)
+            .OrderBy(m => m.Timestamp)
+            .ToList();
+        
+        return measurements;
+    }
 }
