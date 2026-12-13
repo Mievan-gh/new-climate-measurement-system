@@ -19,6 +19,11 @@ internal class InsideTemperatureService
 
         _measurements.Add(measurement);
     }
+
+    public Measurement? GetLatestMeasurement()
+    {
+        var measurement = _measurements.OrderByDescending(m => m.Timestamp).FirstOrDefault();
+
+        return measurement;
+    }
 }
-
-

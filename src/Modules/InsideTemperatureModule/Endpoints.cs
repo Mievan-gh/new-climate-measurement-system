@@ -13,12 +13,20 @@ public static class Endpoints
         var group = endpoints.MapGroup("/api/inside-temperature")
             .WithTags("InsideTemperature");
 
-        group.MapPost("/inside/measuremnets", (MeasurementRequest request, InsideTemperatureService service) =>
+        group.MapPost("/inside/measurements", (MeasurementRequest request, InsideTemperatureService service) =>
         {
             service.SaveMeasurement(request);
             return Results.Created();
         });
-        
+
+        group.MapGet("/inside/measurements/latest", (InsideTemperatureService service) =>
+        {
+            var latestMeasurement = service.GetLatestMeasurement();
+            if (latestMeasurement == null)
+                return Results.NotFound();
+
+            return Results.Ok(latestMeasurement);
+        });
 
         return endpoints;
     }
