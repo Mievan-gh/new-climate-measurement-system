@@ -19,7 +19,10 @@ public static class Endpoints
             {
                 service.SaveMeasurement(request);
 
-                return Results.Created("/inside/temperature/latest", null);
+                return Results.Created("/inside/temperature/latest", new
+                {
+                    Message = "Measurement created successfully."
+                });
             }
 
             catch (ArgumentException ex)
@@ -28,6 +31,11 @@ public static class Endpoints
                 {
                     Error = ex.Message
                 });
+            }
+
+            catch (Exception)
+            {
+                return Results.Problem("An unexpected error occurred.");
             }
         });
 
