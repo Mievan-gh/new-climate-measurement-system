@@ -8,6 +8,23 @@ internal class InsideTemperatureService
 
     public void SaveMeasurement(MeasurementRequest request)
     {
+        if (string.IsNullOrWhiteSpace(request.DeviceId))
+            throw new ArgumentException("DeviceId is required");
+
+        var type = request.Type?.Trim().ToLowerInvariant();
+        if (type != "temperature")
+            throw new ArgumentException("Type must be temperature.");
+
+        var location = request.Location?.Trim().ToLowerInvariant();
+        if (location != "inside")
+            throw new ArgumentException("Location must be inside.");
+        
+        if (request.Unit.Trim() != "°C")
+            throw new ArgumentException("Unit must be °C");
+
+        if (request.Value < 0)
+            throw new ArgumentException("Indoor temperature cannot be negative");
+
         var measurement = new Measurement
         {
             DeviceId = request.DeviceId.Trim(),
@@ -23,23 +40,10 @@ internal class InsideTemperatureService
 
     public Measurement? GetLatestMeasurement()
     {
-        var measurement = _measurements.OrderByDescending(m => m.Timestamp).FirstOrDefault();
+        var measurement = _measurements
+            .OrderByDescending(m => m.Timestamp)
+            .FirstOrDefault();
 
         return measurement;
-    }
-
-    public IReadOnlyList<Measurement> GetLatest48HoursMeasurements()
-    {
-        var now = DateTimeOffset.UtcNow;
-        var from = now.AddHours(-48);
-
-        var measurements = _measurements
-            .Where(m => m.Timestamp >= from && m.Timestamp <= now)
-            .GroupBy(m => (now - m.Timestamp).Ticks / TimeSpan.TicksPerHour)
-            .Select(group => group.MaxBy(m => m.Timestamp)!)
-            .OrderBy(m => m.Timestamp)
-            .ToList();
-        
-        return measurements;
     }
 }

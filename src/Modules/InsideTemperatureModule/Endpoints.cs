@@ -15,24 +15,38 @@ public static class Endpoints
 
         group.MapPost("/inside/temperature", (MeasurementRequest request, InsideTemperatureService service) =>
         {
-            service.SaveMeasurement(request);
-            return Results.Created();
+            try
+            {
+                service.SaveMeasurement(request);
+
+                return Results.Created("/inside/temperature/latest", null);
+            }
+
+            catch (ArgumentException ex)
+            {
+                return Results.BadRequest(new
+                {
+                    Error = ex.Message
+                });
+            }
         });
 
         group.MapGet("/inside/temperature/latest", (InsideTemperatureService service) =>
         {
             var latestMeasurement = service.GetLatestMeasurement();
             if (latestMeasurement == null)
-                return Results.NotFound();
+                return Results.NotFound(new
+                {
+                    Error = "No inside temperature measurements found."
+                });
 
-            return Results.Ok(latestMeasurement);
-        });
-
-        group.MapGet("/inside/temperature", (InsideTemperatureService service) =>
-        {
-            var latest48HoursMeasurements = service.GetLatest48HoursMeasurements();
-            
-            return Results.Ok(latest48HoursMeasurements);
+            var response = new MeasurementResponse
+            {
+                Value = latestMeasurement.Value,
+                Unit = latestMeasurement.Unit,
+                Timestamp = latestMeasurement.Timestamp
+            };
+            return Results.Ok(response);
         });
 
         return endpoints;
