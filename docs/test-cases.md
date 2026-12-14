@@ -1,4 +1,4 @@
-# InsideTemperature
+# InsideTemperature 
 (Varje testfallsbeskrivning ska innehålla)
 
 * Testfallets namn och syfte.
