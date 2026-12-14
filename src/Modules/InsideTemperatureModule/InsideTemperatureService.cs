@@ -4,8 +4,12 @@ namespace InsideTemperatureModule;
 
 internal class InsideTemperatureService
 {
-    private readonly List<Measurement> _measurements = [];
+    private readonly IInsideTemperatureRepository _repository;
 
+    public InsideTemperatureService(IInsideTemperatureRepository repository)
+    {
+        _repository = repository;
+    }
     public void SaveMeasurement(MeasurementRequest request)
     {
         if (string.IsNullOrWhiteSpace(request.DeviceId))
@@ -35,15 +39,13 @@ internal class InsideTemperatureService
             Timestamp = request.Timestamp
         };
 
-        _measurements.Add(measurement);
+        _repository.Save(measurement);
     }
 
     public Measurement? GetLatestMeasurement()
     {
-        var measurement = _measurements
-            .OrderByDescending(m => m.Timestamp)
-            .FirstOrDefault();
+        var measurement = _repository.GetLatest();
 
-        return measurement;
+        return _repository.GetLatest();
     }
 }
