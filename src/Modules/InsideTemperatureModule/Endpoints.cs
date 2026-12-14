@@ -10,16 +10,16 @@ public static class Endpoints
 {
     public static IEndpointRouteBuilder MapInsideTemperatureEndpoints(this IEndpointRouteBuilder endpoints)
     {
-        var group = endpoints.MapGroup("/api/inside-temperature")
+        var group = endpoints.MapGroup("/api/measurements")
             .WithTags("InsideTemperature");
 
-        group.MapPost("/inside/measurements", (MeasurementRequest request, InsideTemperatureService service) =>
+        group.MapPost("/inside/temperature", (MeasurementRequest request, InsideTemperatureService service) =>
         {
             service.SaveMeasurement(request);
             return Results.Created();
         });
 
-        group.MapGet("/inside/measurements/latest", (InsideTemperatureService service) =>
+        group.MapGet("/inside/temperature/latest", (InsideTemperatureService service) =>
         {
             var latestMeasurement = service.GetLatestMeasurement();
             if (latestMeasurement == null)
@@ -28,7 +28,7 @@ public static class Endpoints
             return Results.Ok(latestMeasurement);
         });
 
-        group.MapGet("/inside/measurements", (InsideTemperatureService service) =>
+        group.MapGet("/inside/temperature", (InsideTemperatureService service) =>
         {
             var latest48HoursMeasurements = service.GetLatest48HoursMeasurements();
             

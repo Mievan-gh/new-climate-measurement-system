@@ -10,7 +10,7 @@ public class MeasurementRequest
     public string? Location { get; set; }
 
     [Required(ErrorMessage = "Value is required")]
-    public decimal? Value { get; set; }
+    public decimal Value { get; set; }
 
     [Required(ErrorMessage = "Unit is required")]
     public string Unit { get; set; } = string.Empty;

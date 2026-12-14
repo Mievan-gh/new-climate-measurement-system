@@ -8,14 +8,15 @@ internal class InsideTemperatureService
 
     public void SaveMeasurement(MeasurementRequest request)
     {
-        var measurement = new Measurement(
-            request.DeviceId.Trim(),
-            request.Type?.Trim(),
-            request.Location?.Trim(),
-            request.Value,
-            request.Unit.Trim(),
-            request.Timestamp
-        );
+        var measurement = new Measurement
+        {
+            DeviceId = request.DeviceId.Trim(),
+            Type = request.Type?.Trim(),
+            Location = request.Location?.Trim(),
+            Value = request.Value,
+            Unit = request.Unit.Trim(),
+            Timestamp = request.Timestamp
+        };
 
         _measurements.Add(measurement);
     }
@@ -29,7 +30,7 @@ internal class InsideTemperatureService
 
     public IReadOnlyList<Measurement> GetLatest48HoursMeasurements()
     {
-        var now = DateTime.UtcNow;
+        var now = DateTimeOffset.UtcNow;
         var from = now.AddHours(-48);
 
         var measurements = _measurements
