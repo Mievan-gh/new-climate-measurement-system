@@ -14,7 +14,7 @@ public static class Endpoints
             .WithTags("InsideHumidity");
 
         group.MapPost("/", async(MeasurementRequest request, IInsideHumidityService service) =>{
-            var result = await service.GetInsideHumidityAsync(request);
+            var result = await service.SaveMeasurementAsync(request);
             return result.StatusCode switch
             {
                 MeasurementStatusCode.Created => Results.Created(string.Empty, result.Data),

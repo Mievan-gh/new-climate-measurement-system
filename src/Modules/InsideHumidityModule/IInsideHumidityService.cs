@@ -4,7 +4,7 @@ namespace Modules.InsideHumidityModule;
 
 public interface IInsideHumidityService
 {
-    Task<MeasurementResult> GetInsideHumidityAsync(MeasurementRequest request);
+    Task<MeasurementResult> SaveMeasurementAsync(MeasurementRequest request);
     Task<MeasurementResult> GetLatestMeasurementAsync();
 }
 
@@ -13,7 +13,7 @@ public class InsideHumidityService : IInsideHumidityService
     private readonly object _lock = new object();
     private MeasurementResponse? _lastMeasurement;
 
-    public Task<MeasurementResult> GetInsideHumidityAsync(MeasurementRequest request)
+    public Task<MeasurementResult> SaveMeasurementAsync(MeasurementRequest request)
     {
         if (string.IsNullOrWhiteSpace(request.DeviceId))
         {
@@ -24,7 +24,7 @@ public class InsideHumidityService : IInsideHumidityService
             });
         }
 
-        if (request.Value is null or < 0 or > 100m)
+        if (request.Value is < 0 or > 100m)
         {
             return Task.FromResult(new MeasurementResult
             {
@@ -53,7 +53,7 @@ public class InsideHumidityService : IInsideHumidityService
 
         var response = new MeasurementResponse
         {
-            Value = request.Value.Value,
+            Value = request.Value,
             Unit = request.Unit,
             Timestamp = request.Timestamp
         };
