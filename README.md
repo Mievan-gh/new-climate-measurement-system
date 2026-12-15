@@ -19,7 +19,7 @@ Luftfuktighet inomhus	 POST /api/measurements/inside/humidity        GET /api/me
 
 **System**
 
-**Ansvarfödelning**
+**Ansvarsfödelning**
 
 Gruppmedlem    Ansvarsområde
 Evgenios K.    Utomhustemperatur (OutsideTemperature)
