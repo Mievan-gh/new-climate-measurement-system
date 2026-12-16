@@ -1,0 +1,97 @@
+﻿<!DOCTYPE html>
+<html lang="sv">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Mievans väderinformation</title>
+    <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+    <main class="dashboard">
+        <header class="header">
+            <h1>Mievans väderinformation</h1>
+            <div class="meta-bar">
+                <span class="location">Plats: <strong>Vega</strong></span>
+                <span class="separator">•</span>
+                <span class="clock-info">Tid: <strong id="current-time">--:--:--</strong></span>
+                <span class="separator">•</span>
+                <span class="refresh-info">Senast uppdaterad: <strong id="last-updated">Väntar...</strong></span>
+            </div>
+            <button id="refresh-btn" type="button" class="refresh-btn">Uppdatera nu</button>
+        </header>
+
+        <section class="cards-grid" aria-label="Mätområden">
+            <!-- 1. Utomhustemperatur -->
+            <article id="card-outside-temp" class="metric-card theme-neutral">
+                <div class="card-top">
+                    <span class="figure" aria-hidden="true">🌤️🌡️</span>
+                    <h2 class="card-title">Utomhustemperatur</h2>
+                </div>
+
+                <div class="card-center">
+                    <div id="outside-temp-value" class="card-value">-- °C</div>
+                    <div id="outside-temp-time" class="card-time">Mätning: --</div>
+                    <div id="outside-temp-status" class="card-status">Hämtar data...</div>
+                </div>
+
+                <div class="color-scale" aria-label="Färgskala för utomhustemperatur">
+                    <div class="scale-title">Färgskala</div>
+                    <ul class="scale-list">
+                        <li><span class="swatch swatch-dark-blue"></span> &lt; -1 °C: Mörkblå</li>
+                        <li><span class="swatch swatch-light-blue"></span> 0–9 °C: Ljusblå</li>
+                        <li><span class="swatch swatch-green"></span> 10–19 °C: Grön</li>
+                    </ul>
+                </div>
+            </article>
+
+            <!-- 2. Inomhustemperatur -->
+            <article id="card-inside-temp" class="metric-card theme-neutral">
+                <div class="card-top">
+                    <span class="figure" aria-hidden="true">🏠🌡️</span>
+                    <h2 class="card-title">Inomhustemperatur</h2>
+                </div>
+
+                <div class="card-center">
+                    <div id="inside-temp-value" class="card-value">-- °C</div>
+                    <div id="inside-temp-time" class="card-time">Mätning: --</div>
+                    <div id="inside-temp-status" class="card-status">Hämtar data...</div>
+                </div>
+
+                <div class="color-scale" aria-label="Färgskala för inomhustemperatur">
+                    <div class="scale-title">Färgskala</div>
+                    <ul class="scale-list">
+                        <li><span class="swatch swatch-blue"></span> &lt; 15 °C: Blå</li>
+                        <li><span class="swatch swatch-orange"></span> 15–25 °C: Orange</li>
+                        <li><span class="swatch swatch-red"></span> &gt; 25 °C: Röd</li>
+                    </ul>
+                </div>
+            </article>
+
+            <!-- 3. Luftfuktighet inomhus -->
+            <article id="card-humidity" class="metric-card theme-neutral">
+                <div class="card-top">
+                    <span class="figure" aria-hidden="true">💧</span>
+                    <h2 class="card-title">Luftfuktighet inomhus</h2>
+                </div>
+
+                <div class="card-center">
+                    <div id="humidity-value" class="card-value">-- %</div>
+                    <div id="humidity-time" class="card-time">Mätning: --</div>
+                    <div id="humidity-status" class="card-status">Hämtar data...</div>
+                </div>
+
+                <div class="color-scale" aria-label="Färgskala för luftfuktighet inomhus">
+                    <div class="scale-title">Färgskala</div>
+                    <ul class="scale-list">
+                        <li><span class="swatch swatch-light-blue"></span> &lt; 30 %: Ljusblå</li>
+                        <li><span class="swatch swatch-medium-blue"></span> 30–60 %: Lite mörkare blå</li>
+                        <li><span class="swatch swatch-deeper-blue"></span> &gt; 60 %: Mörkare blå</li>
+                    </ul>
+                </div>
+            </article>
+        </section>
+    </main>
+
+    <script src="app.js"></script>
+</body>
+</html>
