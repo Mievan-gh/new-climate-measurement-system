@@ -8,7 +8,7 @@ public static class Endpoints
 {
     public static IEndpointRouteBuilder MapInsideTemperatureEndpoints(this IEndpointRouteBuilder endpoints)
     {
-        var group = endpoints.MapGroup("/api/inside-temperature")
+        var group = endpoints.MapGroup("/api/measurements/inside/temperature")
             .WithTags("InsideTemperature");
 
         group.MapGet("/", () => new { Module = "InsideTemperatureModule" });
