@@ -4,6 +4,7 @@ using Modules.InsideTemperatureModule;
 using Modules.OutsideTemperatureModule;
 using Scalar.AspNetCore;
 
+
 var builder = WebApplication.CreateBuilder(args);
 
 builder.Services.AddOpenApi();
