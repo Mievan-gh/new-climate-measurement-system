@@ -16,9 +16,8 @@ public class OutsideTemperatureService : IOutsideTemperatureService
         MeasurementRequest request)
     {
         if (string.IsNullOrWhiteSpace(request.DeviceId) ||
-            request.Value == null ||
-            string.IsNullOrWhiteSpace(request.Unit) ||
-            request.Timestamp == default)
+    request.Unit?.Trim() != "°C" ||
+    request.Timestamp == default)
         {
             return MeasurementStatusCode.BadRequest;
         }
@@ -28,8 +27,8 @@ public class OutsideTemperatureService : IOutsideTemperatureService
             DeviceId = request.DeviceId,
             Type = request.Type,
             Location = request.Location,
-            Value = request.Value.Value,
-            Unit = request.Unit,
+            Value = request.Value,
+            Unit = request.Unit.Trim(),
             Timestamp = request.Timestamp
         };
 
