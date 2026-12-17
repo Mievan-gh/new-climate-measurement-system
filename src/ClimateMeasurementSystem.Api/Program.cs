@@ -1,7 +1,9 @@
 using ClimateMeasurementSystem.Api.Configuration;
-using Modules.OutsideTemperatureModule;
-using Modules.InsideTemperatureModule;
 using Modules.InsideHumidityModule;
+using Modules.InsideTemperatureModule;
+using Modules.OutsideTemperatureModule;
+using Scalar.AspNetCore;
+
 
 var builder = WebApplication.CreateBuilder(args);
 
