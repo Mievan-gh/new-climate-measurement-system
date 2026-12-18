@@ -1,10 +1,5 @@
 
 <Solution>
-  <Folder Name="/Dashboard/">
-    <File Path="app.js" />
-    <File Path="index.html" />
-    <File Path="styles.css" />
-  </Folder>
   <Folder Name="/docs/">
     <File Path="test-cases.md" />
   </Folder>

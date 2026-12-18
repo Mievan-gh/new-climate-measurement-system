@@ -18,6 +18,9 @@ builder.Services.AddInsideHumidityModule();
 var app = builder.Build();
 
 app.UseHttpsRedirection();
+app.UseDefaultFiles();
+app.UseStaticFiles();
+
 app.UseCors();
 
 if (app.Environment.IsDevelopment())
