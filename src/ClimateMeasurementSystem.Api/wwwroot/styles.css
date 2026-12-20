@@ -195,8 +195,18 @@ body {
     color: #4a1d06;
 }
 
+.theme-light-orange {
+    background-color: #fde4cf;
+    color: #4a1d06;
+}
+
 .theme-red {
     background-color: rgba(248, 113, 113, 0.28);
+    color: #4c1111;
+}
+
+.theme-light-red {
+    background-color: #fad2cf;
     color: #4c1111;
 }
 
