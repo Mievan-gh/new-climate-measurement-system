@@ -19,9 +19,9 @@ Instruktioner för att starta backend och dashboard
 
 | Mätområde | Ta emot mätvärde | Hämta mätvärde |
 | :--- | :--- | :--- |
-| Utomhustemperatur | POST /api/measurements/outside/temperature | GET /api/measurements/outside/temperature |
-| Inomhustemperatur | POST /api/measurements/inside/temperature | GET /api/measurements/inside/temperature |
-| Luftfuktighet inomhus	| POST /api/measurements/inside/humidity | GET /api/measurements/inside/humidity | 
+| Utomhustemperatur | POST /api/measurements/outside/temperature | GET /api/measurements/outside/temperature/latest |
+| Inomhustemperatur | POST /api/measurements/inside/temperature | GET /api/measurements/inside/temperature/latest |
+| Luftfuktighet inomhus	| POST /api/measurements/inside/humidity | GET /api/measurements/inside/humidity/latest | 
 
 ## System
 
